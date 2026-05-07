@@ -1,0 +1,181 @@
+<!-- Firebase SDKs (v8 compatibility mode) -->
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js" defer=""></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js" defer=""></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js" defer=""></script>
+
+<!-- Alpine.js -->
+<script src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js" defer=""></script>
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    body {
+        font-family: 'Inter', sans-serif;
+        background-color: #f8fafc;
+    }
+    
+    [x-cloak] {
+        display: none !important;
+    }
+
+    .gradient-bg {
+        background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    }
+    
+    .service-card {
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+    
+    .service-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+    
+    .service-card.selected {
+        border-color: #4f46e5;
+        background-color: #eef2ff;
+        box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.1);
+    }
+    
+    .service-title {
+        transition: all 0.3s ease;
+    }
+    
+    .service-card:not(.selected) .service-title {
+        font-size: 16px;
+        font-weight: 500;
+    }
+    
+    .service-card.selected .service-title {
+        font-size: 20px;
+        font-weight: 700;
+        color: #4f46e5;
+    }
+    
+    .stat-card {
+        transition: all 0.3s ease;
+    }
+    
+    .stat-card:hover {
+        transform: translateY(-3px);
+    }
+    
+    .nav-link {
+        position: relative;
+    }
+    
+    .nav-link.active::after {
+        content: '';
+        position: absolute;
+        bottom: -6px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background-color: #4f46e5;
+    }
+
+    /* Loading Spinner */
+    .loader {
+        border: 4px solid #f3f3f3; /* Light grey */
+        border-top: 4px solid #4f46e5; /* Indigo */
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+    /* Style for copy button feedback */
+    .copy-button.copied {
+         background-color: #10B981 !important; /* Green-500 */
+         color: white !important;
+    }
+    /* Save button feedback */
+    .save-button.saving {
+        background-color: #9CA3AF; /* Gray-400 */
+        cursor: not-allowed;
+    }
+    .save-button.saved {
+        background-color: #10B981; /* Green-500 */
+    }
+
+    /* Modal Styles */
+    .modal-backdrop {
+        background-color: rgba(0, 0, 0, 0.5);
+    }
+    .modal-content {
+        max-height: 80vh; /* Limit height and make scrollable */
+    }
+
+    /* Order Status Badge */
+    .status-badge {
+        @apply px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wide;
+    }
+    .status-inprogress {
+        @apply bg-blue-100 text-blue-800;
+    }
+    .status-completed {
+        @apply bg-green-100 text-green-800;
+    }
+    .status-cancelled {
+        @apply bg-red-100 text-red-800;
+    }
+
+    /* Transitions */
+    .fade-enter {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    .fade-enter-active {
+        opacity: 1;
+        transform: translateY(0);
+        transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .fade-leave {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    .fade-leave-active {
+        opacity: 0;
+        transform: translateY(-10px);
+        transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    /* Policy Page Styles */
+    .policy-section {
+        @apply mb-8;
+    }
+    .policy-header {
+        @apply text-xl font-bold text-gray-900 mb-3 pb-2 border-b border-gray-200;
+    }
+    .policy-point {
+        @apply mb-4 flex items-start gap-3;
+    }
+    .policy-point-number {
+        @apply bg-indigo-100 text-indigo-700 font-bold rounded-full w-6 h-6 flex items-center justify-center text-sm flex-shrink-0 mt-0.5;
+    }
+    .affiliate-tier {
+        @apply border border-gray-200 rounded-xl p-5 hover:border-indigo-300 transition-colors;
+    }
+    .affiliate-tier-premium {
+        @apply border-2 border-indigo-500 bg-gradient-to-br from-indigo-50 to-white;
+    }
+    .affiliate-stats-card {
+        @apply bg-white rounded-xl border border-gray-100 p-5 shadow-sm hover:shadow-md transition-shadow;
+    }
+
+    /* Chat Styles */
+    .chat-message-user {
+        @apply bg-indigo-600 text-white rounded-t-xl rounded-bl-xl ml-auto;
+    }
+    .chat-message-admin {
+        @apply bg-gray-100 text-gray-800 rounded-t-xl rounded-br-xl;
+    }
+    .chat-timestamp {
+        @apply text-xs text-gray-500 mt-1;
+    }
+
+</style>
